@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carolyn | Expert Paralegal & Legal Document Assistant</title>
+    <style>
+        /* RESET & BASE STYLES */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2a5c5c; /* Deep Teal - Trust, Stability */
+            --secondary: #2d8c5c; /* Forest Green - Growth, Reliability */
+            --accent: #d4a55e; /* Warm Gold - Experience, Value */
+            --light: #f8f5f0; /* Cream - Calm, Clarity */
+            --dark: #333333; /* Charcoal - Professionalism */
+            --gray: #666;
+            --shadow: 0 4px 12px rgba(42, 92, 92, 0.1);
+            --radius: 6px;
+            --transition: all 0.3s ease;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+            padding-top: 80px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .page { display: none; animation: fadeIn 0.5s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        section { padding: 4rem 0; }
+
+        /* HEADER & NAV */
+        header {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            z-index: 1000; border-bottom: 3px solid var(--accent);
+        }
+        .header-container {
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 1rem 20px;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { font-size: 1.8rem; }
+        .logo-text { font-size: 1.3rem; font-weight: bold; color: var(--primary); }
+        .logo-text small { display: block; font-size: 0.8rem; color: var(--secondary); font-weight: normal; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a {
+            text-decoration: none; color: var(--dark); font-weight: 500;
+            padding: 0.5rem 0; position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-links a.active:after {
+            content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+            height: 2px; background: var(--accent);
+        }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary); }
+
+        /* COMPLIANCE BANNER */
+        .compliance-banner {
+            background: #fff8f0; border-left: 4px solid var(--accent);
+            padding: 1.2rem; margin: 1.5rem 0 3rem; border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .compliance-banner h3 { color: var(--primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px; }
+        .compliance-banner .lda-number { font-weight: bold; color: var(--secondary); }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(42, 92, 92, 0.9), rgba(42, 92, 92, 0.95)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232a5c5c"/><path d="M0,50 L100,50 M50,0 L50,100" stroke="%23d4a55e" stroke-width="1.5" opacity="0.1"/></svg>');
+            color: white; padding: 5rem 2rem; text-align: center; border-radius: var(--radius);
+            margin-bottom: 3rem; box-shadow: var(--shadow);
+        }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; color: white; }
+        .hero h1 span { color: var(--accent); display: block; }
+        .hero-tagline { font-size: 1.3rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto; opacity: 0.9; }
+        .contact-highlight {
+            background: rgba(255, 255, 255, 0.15); padding: 1.5rem; border-radius: var(--radius);
+            border-left: 4px solid var(--accent); margin: 2rem auto; max-width: 500px; text-align: center;
+        }
+        .phone-number { font-size: 2rem; font-weight: bold; color: var(--accent); display: block; margin: 0.5rem 0; }
+        .cta-button {
+            display: inline-block; padding: 1rem 2.5rem; background: var(--accent); color: var(--primary);
+            text-decoration: none; border-radius: var(--radius); font-weight: bold; transition: var(--transition);
+            border: none; cursor: pointer; font-size: 1.1rem; letter-spacing: 0.5px; margin-top: 1rem;
+        }
+        .cta-button:hover { background: #e6b869; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+
+        /* SECTION HEADERS */
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { color: var(--primary); font-size: 2.3rem; margin-bottom: 1rem; position: relative; display: inline-block; }
+        .section-header h2:after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: var(--accent); }
+        .section-header p { color: var(--dark); font-size: 1.2rem; max-width: 700px; margin: 1rem auto 0; }
+
+        /* SERVICES */
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .service-card {
+            background: white; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); transition: var(--transition);
+            border-top: 4px solid var(--primary); position: relative; overflow: hidden;
+        }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .service-icon { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+        .service-card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.4rem; }
+
+        /* TIMELINE */
+        .timeline { max-width: 900px; margin: 3rem auto; position: relative; }
+        .timeline:before { content: ''; position: absolute; left: 30px; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+        .timeline-item {
+            margin-bottom: 2.5rem; position: relative; padding-left: 80px;
+        }
+        .timeline-year { position: absolute; left: 0; top: 0; background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: var(--radius); font-weight: bold; min-width: 80px; text-align: center; }
+        .timeline-content { background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(212, 165, 94, 0.2); }
+
+        /* CONTACT */
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-top: 2rem; }
+        .contact-form { padding: 3rem; }
+        .contact-info { background: var(--primary); padding: 3rem; color: white; }
+        .info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 2rem; }
+        .info-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--dark); font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius); font-size: 1rem; transition: var(--transition); background: #f9f9f9; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); background: white; }
+
+        /* FOOTER */
+        footer { background: var(--primary); color: white; padding: 3rem 0 1.5rem; margin-top: 4rem; border-top: 3px solid var(--accent); }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 2rem; }
+        .footer-section h3 { font-size: 1.2rem; margin-bottom: 1.5rem; color: white; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a { color: #cbd5e1; text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--accent); }
+        .copyright { text-align: center; padding-top: 2rem; border-top: 1px solid #3a6c6c; color: #94a3b8; font-size: 0.9rem; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                position: fixed; top: 80px; left: 0; right: 0; background: white; flex-direction: column;
+                padding: 2rem; gap: 1rem; box-shadow: var(--shadow); transform: translateY(-100%);
+                opacity: 0; visibility: hidden; transition: var(--transition);
+            }
+            .nav-links.active { transform: translateY(0); opacity: 1; visibility: visible; }
+            .contact-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-header h2 { font-size: 2rem; }
+            .timeline:before { left: 20px; }
+            .timeline-item { padding-left: 60px; }
+            .timeline-year { left: 0; min-width: 60px; padding: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">⚖️</div>
+                <div class="logo-text">Carolyn <small>Expert Paralegal</small></div>
+            </a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#services" class="nav-link" data-page="services">Services</a></li>
+                <li><a href="#experience" class="nav-link" data-page="experience">Experience</a></li>
+                <li><a href="#credentials" class="nav-link" data-page="credentials">Compliance</a></li>
+                <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- COMPLIANCE BANNER -->
+        <div class="compliance-banner">
+            <h3>⚠️ Important Consumer Information</h3>
+            <p><strong>Licensed & Bonded Legal Document Assistant (LDA)</strong> - Bond #<span class="lda-number">151</span>. We prepare legal documents per your instructions. We are <strong>NOT attorneys</strong> and cannot provide legal advice or review the substance of your documents. Certified paralegals cannot perform services for the general public per CA Business & Professions Code §6450.</p>
+        </div>
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Carolyn</h1>
+                <h1><span>Expert Paralegal & Legal Document Assistant</span></h1>
+                <p class="hero-tagline">Serving Greater Los Angeles with Professional, Compliant Document Preparation Since 1990</p>
+                <div class="contact-highlight">
+                    <p><strong>Free Initial Consultation</strong></p>
+                    <a href="tel:323-829-9799" class="phone-number">(323) 829-9799</a>
+                    <p>Licensed & Bonded | LDA #151 | Over 30 Years Experience</p>
+                </div>
+                <a href="#contact" class="cta-button" onclick="navigateTo('contact')">Schedule Your Free Consultation</a>
+            </div>
+
+            <div class="section-header">
+                <h2>Professional Document Preparation</h2>
+                <p>Navigating complex legal matters requires precision. I provide accurate, compliant document preparation services for individuals and businesses throughout Los Angeles.</p>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Comprehensive Services</h3>
+                    <p>Expert preparation for Probate, Trust Administration, Family Law matters, Real Estate litigation, Business formations, and more.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚖️</div>
+                    <h3>Fully Compliant</h3>
+                    <p>Fully licensed and bonded in compliance with California Business & Professions Code §§ 6400-6415. Your protection is guaranteed.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🕐</div>
+                    <h3>Experience You Can Trust</h3>
+                    <p>Over three decades of experience handling complicated and complex cases for clients throughout the Greater Los Angeles area.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES PAGE -->
+        <section id="services" class="page">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Professional document preparation for a wide range of legal matters. Please remember: We prepare documents per your instructions but cannot provide legal advice.</p>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Family Law</h3>
+                    <p>Divorce petitions, custody and support modifications, name changes, and adoption procedures.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Real Estate & Eviction</h3>
+                    <p>Real estate litigation documents, residential and commercial eviction proceedings.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>Business Formation</h3>
+                    <p>Setting up Corporations, LLCs, and handling related business documentation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📜</div>
+                    <h3>Probate & Trusts</h3>
+                    <p>Probate and Trust Administration disputes, Living Trust packages, Conservatorships/Guardianships.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚖️</div>
+                    <h3>Litigation Support</h3>
+                    <p>Lawsuit and motion preparation, bankruptcy adversary proceedings, immigration matters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE PAGE -->
+        <section id="experience" class="page">
+            <div class="section-header">
+                <h2>Experience & Timeline</h2>
+                <p>Three decades of dedicated service to the Greater Los Angeles community</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1990</div>
+                    <div class="timeline-content">
+                        <h3>Establishing Practice</h3>
+                        <p>Began serving the Greater Los Angeles area as a professional paralegal, focusing on accurate document preparation.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2000s</div>
+                    <div class="timeline-content">
+                        <h3>Expanding Expertise</h3>
+                        <p>Developed specialized knowledge in complex areas including Probate, Trust Administration, and Real Estate litigation.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2010s</div>
+                    <div class="timeline-content">
+                        <h3>Licensed & Bonded</h3>
+                        <p>Obtained Legal Document Assistant (LDA) certification and bond in full compliance with California law, providing clients with guaranteed protection.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Present</div>
+                    <div class="timeline-content">
+                        <h3>Continued Service</h3>
+                        <p>Now with over 30 years of experience, handling complicated cases while maintaining the highest standards of compliance and professionalism.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREDENTIALS PAGE -->
+        <section id="credentials" class="page">
+            <div class="section-header">
+                <h2>Compliance & Credentials</h2>
+                <p>Your protection and compliance with California law are our top priorities</p>
+            </div>
+
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="background: white; padding: 2.5rem; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;">📋 Legal Document Assistant (LDA) Status</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                        <div>
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">License & Bond</h4>
+                            <p><strong>Bond Number:</strong> #151</p>
+                            <p><strong>Status:</strong> Active & Current</p>
+                            <p><strong>Registered:</strong> Los Angeles County</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Consumer Protection</h4>
+                            <p>Fully compliant with California Business & Professions Code §§ 6400-6415 governing Legal Document Assistants.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #fff8f0; padding: 2rem; border-radius: var(--radius); border-left: 5px solid var(--accent);">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">⚠️ Mandatory Consumer Disclosure (California Law)</h4>
+                    <p style="font-size: 0.95rem; line-height: 1.6;">"Any legal document preparation service or paralegal providing this service for the general public must possess an LDA Bond and reveal their number. You are allowed to ask for proof of documentation. Failure for a company, service or individual paralegal that does not produce this, you will have no recourse. Services operating without one are subject for prosecution with the District Attorney's Office."</p>
+                    <p style="font-size: 0.95rem; margin-top: 1rem; font-style: italic;">California Business and Professions Code §§ 6400-6415</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contact" class="page">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Get in touch for your free initial consultation. We typically respond within 30 minutes.</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Send a Message</h3>
+                    <form id="contactForm" onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="case">Service Needed *</label>
+                            <select id="case" required>
+                                <option value="">Select a service</option>
+                                <option value="family">Family Law</option>
+                                <option value="realestate">Real Estate/Eviction</option>
+                                <option value="probate">Probate & Trusts</option>
+                                <option value="business">Business Formation</option>
+                                <option value="other">Other Legal Matter</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Brief Description of Your Situation</label>
+                            <textarea id="message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%;">Request Free Consultation</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h3 style="color: white; margin-bottom: 2rem;">Contact Information</h3>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.25rem;">Phone</h4>
+                            <p><a href="tel:323-829-9799" style="color: var(--accent); text-decoration: none; font-weight: bold;">(323) 829-9799</a></p>
+                            <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem;">Primary contact - Free consultations</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">⏰</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.25rem;">Response Time</h4>
+                            <p>We strive to return all calls and messages within <strong>30 minutes</strong> during business hours.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">⚖️</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.25rem;">Service Area</h4>
+                            <p>Serving all of <strong>Los Angeles and surrounding areas</strong> throughout Greater Los Angeles.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📝</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.25rem;">Disclaimer</h4>
+                            <p style="font-size: 0.9rem;">We do not review or edit documents in this office. We prepare documents per client instructions as a Legal Document Assistant (LDA).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Carolyn</h3>
+                    <p>Expert Paralegal & Legal Document Assistant<br>Providing compliant, professional document preparation services to Greater Los Angeles since 1990.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+                        <li><a href="#services" onclick="navigateTo('services')">Services</a></li>
+                        <li><a href="#credentials" onclick="navigateTo('credentials')">Compliance</a></li>
+                        <li><a href="#contact" onclick="navigateTo('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal Compliance</h3>
+                    <p>Licensed & Bonded LDA #151<br>CA Business & Professions Code §§ 6400-6415<br>We are NOT attorneys and cannot provide legal advice.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Phone: <strong>(323) 829-9799</strong><br>Service Area: Greater Los Angeles<br>Free Initial Consultations</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© <span id="currentYear">2025</span> Carolyn - Expert Paralegal. All rights reserved. | This website is for informational purposes only and does not constitute legal advice. | LDA #151</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // App Initialization
+        const state = { currentPage: 'home' };
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navLinksContainer = document.getElementById('navLinks');
+
+        function init() {
+            const hash = window.location.hash.substring(1) || 'home';
+            navigateTo(hash, false);
+            window.addEventListener('hashchange', handleHashChange);
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navigateTo(this.getAttribute('data-page'));
+                });
+            });
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+        }
+
+        function navigateTo(pageId, updateHash = true) {
+            if (state.currentPage === pageId) return;
+            state.currentPage = pageId;
+            pages.forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                updateNavigation(pageId);
+                if (updateHash) window.location.hash = pageId;
+                document.title = `Carolyn - Expert Paralegal | ${pageId.charAt(0).toUpperCase() + pageId.slice(1)}`;
+                if (window.innerWidth <= 768) toggleMenu();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateNavigation(pageId) {
+            navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('data-page') === pageId));
+        }
+
+        function handleHashChange() {
+            const pageId = window.location.hash.substring(1) || 'home';
+            navigateTo(pageId, false);
+        }
+
+        function toggleMenu() {
+            navLinksContainer.classList.toggle('active');
+            document.querySelector('.mobile-menu-btn').textContent =
+                navLinksContainer.classList.contains('active') ? '✕' : '☰';
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            alert('Thank you for your inquiry. Carolyn will contact you shortly for your free consultation.');
+            document.getElementById('contactForm').reset();
+            navigateTo('home');
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
